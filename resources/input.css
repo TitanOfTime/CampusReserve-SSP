@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@source "../pages/**/*.php";
+@source "../api/**/*.php";
+@source "../functions/**/*.php";
+@source "./**/*.php";
+
+/* Custom Theme Variables */
+@theme {
+    --color-primary: #2563eb;
+    --color-primary-dark: #1d4ed8;
+}
+
+@layer base {
+    body {
+        background-color: #f9fafb;
+        color: #111827;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+@layer components {
+
+    /* Primary Button */
+    .btn-primary {
+        background-color: var(--color-primary);
+        color: white;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        display: inline-block;
+        text-align: center;
+        transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--color-primary-dark);
+    }
+
+    /* Secondary Button */
+    .btn-secondary {
+        background-color: white;
+        color: #374151;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid #d1d5db;
+        transition: background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+        background-color: #f9fafb;
+    }
+
+    /* Card Component */
+    .card {
+        background-color: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+
+    /* Input Field */
+    .input-field {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        outline: none;
+    }
+
+    .input-field:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Status Badge */
+    .badge-available {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #15803d;
+        background-color: #f0fdf4;
+        border-radius: 9999px;
+    }
+
+    .badge-premium {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #7e22ce;
+        background-color: #faf5ff;
+        border-radius: 9999px;
+    }
+
+    /* Navigation */
+    .nav-active {
+        color: var(--color-primary);
+    }
+
+    .nav-inactive {
+        color: #9ca3af;
+    }
+
+    .nav-inactive:hover {
+        color: #4b5563;
+    }
+}
