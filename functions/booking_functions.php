@@ -44,6 +44,28 @@ function create_booking($user_id, $room_id, $start_time, $end_time) {
             return ['success' => false, 'message' => 'Cannot book in the past'];
         }
         
+        // Same day validation
+        if (date('Y-m-d', strtotime($start_time)) !== date('Y-m-d', strtotime($end_time))) {
+            return ['success' => false, 'message' => 'Booking must start and end on the same day'];
+        }
+        
+        // Max 1 week in advance
+        $max_advance = strtotime('+1 week');
+        if (strtotime($start_time) > $max_advance) {
+            return ['success' => false, 'message' => 'Bookings can only be made up to 1 week in advance'];
+        }
+        
+        // Max 6 hours duration
+        $duration_hours = (strtotime($end_time) - strtotime($start_time)) / 3600;
+        if ($duration_hours > 6) {
+            return ['success' => false, 'message' => 'Maximum booking duration is 6 hours'];
+        }
+        
+        // Min 30 minutes duration
+        if ($duration_hours < 0.5) {
+            return ['success' => false, 'message' => 'Minimum booking duration is 30 minutes'];
+        }
+        
         // Check for double-booking (overlapping time slots)
         $stmt = $pdo->prepare("
             SELECT * FROM bookings 
@@ -147,6 +169,28 @@ function update_booking($booking_id, $user_id, $start_time, $end_time) {
         
         if (strtotime($start_time) < time()) {
             return ['success' => false, 'message' => 'Cannot book in the past'];
+        }
+        
+        // Same day validation
+        if (date('Y-m-d', strtotime($start_time)) !== date('Y-m-d', strtotime($end_time))) {
+            return ['success' => false, 'message' => 'Booking must start and end on the same day'];
+        }
+        
+        // Max 1 week in advance
+        $max_advance = strtotime('+1 week');
+        if (strtotime($start_time) > $max_advance) {
+            return ['success' => false, 'message' => 'Bookings can only be made up to 1 week in advance'];
+        }
+        
+        // Max 6 hours duration
+        $duration_hours = (strtotime($end_time) - strtotime($start_time)) / 3600;
+        if ($duration_hours > 6) {
+            return ['success' => false, 'message' => 'Maximum booking duration is 6 hours'];
+        }
+        
+        // Min 30 minutes duration
+        if ($duration_hours < 0.5) {
+            return ['success' => false, 'message' => 'Minimum booking duration is 30 minutes'];
         }
         
         // Check for double-booking (excluding current booking)
